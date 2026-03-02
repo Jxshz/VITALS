@@ -1,6 +1,7 @@
 # VITALS Dashboard (Firebase Edition)
 
 VITALS is a React + Vite dashboard using Firebase Auth (email verification link) and Firestore for live analytics data.
+🔗Link for our site : https://vitals-41fc1.web.app/
 
 ## Stack
 
@@ -85,3 +86,5 @@ Your site will be available on:
 - `npm run build` - production build
 - `npm run preview` - preview built app
 - `npm run deploy:firebase` - deploy hosting + Firestore rules/indexes
+
+
