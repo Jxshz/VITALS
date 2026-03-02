@@ -1,44 +1,87 @@
-# VITALS
-Gemini said Project Overview: VITALS Hospital Administrative Analytics VITALS is a real-time, data-driven hospital management dashboard designed to streamline clinical operations, monitor critical resources, and optimize patient flow. Built with a modern tech stack (React, Tailwind CSS, Node.js, and Firebase)
-# VITALS - Hospital Administrative Analytics Dashboard 🏥
+# VITALS Dashboard (Firebase Edition)
 
-VITALS is a comprehensive management solution designed to provide hospital administrators with real-time insights into clinical operations. By aggregating data from various departments, VITALS helps optimize staff allocation, monitor life-saving inventory, and ensure equipment reliability through IoT integration.
+VITALS is a React + Vite dashboard using Firebase Auth (email verification link) and Firestore for live analytics data.
 
-## 🚀 Key Features
+## Stack
 
-### 📊 Real-Time Analytics
-* **Departmental Workload:** Live comparison of "Patients Admitted" vs. "Staff Assigned" across ER, ICU, Surgery, and more.
-* **Patient Flow & Bed Occupancy:** Track average ER wait times and current bed availability at a glance.
-* **Staffing Heatmaps:** Visualized data to identify understaffed or overloaded departments.
+- Frontend: React, Tailwind, Recharts, Lucide
+- Auth: Firebase Email Link Sign-In
+- Data: Cloud Firestore
+- Hosting: Firebase Hosting
 
-### 🔌 Smart Equipment & IoT Health
-* **Live Monitoring:** Real-time status, power draw, and maintenance schedules for MRI, CT Scanners, and Ventilators.
-* **Predictive Maintenance:** Automated alerts for equipment requiring service to prevent downtime.
+## Local setup (VS Code)
 
-### 💉 Critical Inventory & Logistics
-* **Supply Tracking:** Monitor levels of Blood (O-, A+, B+), Oxygen cylinders, and PPE (N95 Respirators).
-* **Ambulance Dispatch:** Live ETA and status tracking for emergency units (Cardiac, Trauma, Stroke).
+1. Install dependencies:
 
-### 💰 Financial & Patient Insights
-* **Revenue Tracking:** Daily revenue and claim acceptance rate visualization.
-* **Patient Satisfaction (CSAT):** Integrated feedback loop and Net Promoter Score (NPS) monitoring.
+```bash
+npm install
+```
 
-## 🛠️ Tech Stack
+2. Copy env values:
 
-* **Frontend:** React.js (Hooks & Context API)
-* **Styling:** Tailwind CSS (Responsive Design & Dark Mode ready)
-* **Backend:** Node.js 
-* **Database & Auth:** Firebase (Firestore for real-time data, Firebase Auth for Magic Link login)
-* **Hosting:** Firebase Hosting
-* **Charts:** Recharts / Chart.js
+```bash
+cp .env.example .env
+```
 
-## 📸 Screenshots
+3. Fill all `VITE_FIREBASE_*` values from Firebase console.
 
-*(Add your screenshots here, specifically from the `dashboard.mov` and `login.mov` files you provided)*
+4. Start app:
 
-## 📦 Installation & Setup
+```bash
+npm run dev
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/your-username/vitals-dashboard.git](https://github.com/your-username/vitals-dashboard.git)
-   cd vitals-dashboard
+5. Open:
+
+- [http://localhost:5173](http://localhost:5173)
+
+## Firebase collections used
+
+- `admin_profiles`
+  - `email`, `display_name`, `role`, `is_active`
+- `staff`
+  - `full_name`, `role`, `department`, `is_on_duty`
+- `patients`
+  - `patient_name`, `department`, `status`, `admission_time`
+- `tickets`
+  - `issue_title`, `department`, `issue_type`, `priority`, `status`, `created_at`, `resolved_at`
+- `daily_metrics`
+  - `date`, `new_tickets`, `resolved_tickets`, `avg_wait_time_mins`
+
+## Deploy to Firebase Hosting (no Git required)
+
+1. Install Firebase CLI:
+
+```bash
+npm i -g firebase-tools
+```
+
+2. Login:
+
+```bash
+firebase login
+```
+
+3. Set your Firebase project:
+
+```bash
+firebase use --add
+```
+
+4. Deploy:
+
+```bash
+npm run deploy:firebase
+```
+
+Your site will be available on:
+
+- `https://<project-id>.web.app`
+- `https://<project-id>.firebaseapp.com`
+
+## Commands
+
+- `npm run dev` - local development
+- `npm run build` - production build
+- `npm run preview` - preview built app
+- `npm run deploy:firebase` - deploy hosting + Firestore rules/indexes
